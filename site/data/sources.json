@@ -1,0 +1,482 @@
+{
+ "topics": [
+  {
+   "id": "pregnancy",
+   "name": "Беременность после 35",
+   "about": "Течение и риски беременности у женщин 35 лет и старше: осложнения, обследования, профилактика.",
+   "query": "(pregnan*[tiab] OR prenatal[tiab] OR preeclampsia[tiab] OR \"pre-eclampsia\"[tiab] OR stillbirth[tiab] OR miscarriage[tiab] OR \"gestational diabetes\"[tiab]) AND (\"Maternal Age\"[mh] OR \"advanced maternal age\"[tiab] OR \"maternal age\"[ti] OR \"older mothers\"[tiab] OR \"older women\"[ti] OR \"aged 35\"[tiab] OR \"aged 40\"[tiab] OR \"aged 45\"[tiab] OR \"35 years or older\"[tiab] OR \"40 years or older\"[tiab] OR \"very advanced maternal\"[tiab] OR \"delayed childbearing\"[tiab])"
+  },
+  {
+   "id": "birth",
+   "name": "Поздние роды и восстановление",
+   "about": "Роды у женщин 35 лет и старше и восстановление после родов: кесарево сечение, тазовое дно, кровопотеря, сон, настроение, грудное вскармливание, возврат к нагрузкам. Работы о восстановлении подходят, даже если возраст не выделен.",
+   "query": "((labor[ti] OR labour[ti] OR delivery[ti] OR birth[ti] OR cesarean[tiab] OR caesarean[tiab]) AND (\"Maternal Age\"[mh] OR \"advanced maternal age\"[tiab] OR \"maternal age\"[ti] OR \"older mothers\"[tiab] OR \"older women\"[ti] OR \"aged 35\"[tiab] OR \"aged 40\"[tiab] OR \"aged 45\"[tiab] OR \"35 years or older\"[tiab] OR \"40 years or older\"[tiab] OR \"very advanced maternal\"[tiab] OR \"delayed childbearing\"[tiab])) OR ((postpartum[ti] OR postnatal[ti] OR \"after childbirth\"[ti] OR \"after birth\"[ti] OR puerper*[ti]) AND (recover*[tiab] OR \"pelvic floor\"[tiab] OR exercise[tiab] OR depression[tiab] OR anemia[tiab] OR anaemia[tiab] OR hypertens*[tiab] OR hemorrhage[tiab] OR haemorrhage[tiab] OR pain[tiab] OR diastasis[tiab] OR sleep[tiab] OR bone[tiab]))"
+  },
+  {
+   "id": "late_fertility",
+   "name": "Беременность в перименопаузу",
+   "about": "Зачатие и беременность в 40–50 лет и при снижении запаса яйцеклеток: собственные и донорские яйцеклетки, экстракорпоральное оплодотворение, подготовка эндометрия, исходы.",
+   "query": "(\"oocyte donation\"[tiab] OR \"donor oocyte*\"[tiab] OR \"donor egg*\"[tiab] OR \"egg donation\"[tiab] OR \"diminished ovarian reserve\"[tiab] OR \"poor ovarian response\"[tiab] OR \"ovarian reserve\"[ti] OR \"frozen embryo transfer\"[tiab] OR \"endometrial preparation\"[tiab] OR ((IVF[tiab] OR \"in vitro fertilization\"[tiab] OR \"in vitro fertilisation\"[tiab] OR fertility[ti] OR conception[ti]) AND (\"female age\"[tiab] OR \"maternal age\"[tiab] OR \"aged 40\"[tiab] OR \"40 years\"[tiab] OR \"older women\"[tiab] OR perimenopaus*[tiab] OR \"ovarian aging\"[tiab] OR \"ovarian ageing\"[tiab])))"
+  },
+  {
+   "id": "perimenopause",
+   "name": "Перименопауза",
+   "about": "Переход к менопаузе: симптомы, гормональная и негормональная терапия, сон, мозг, кости, сердце, обмен веществ.",
+   "query": "(perimenopaus*[tiab] OR \"menopausal transition\"[tiab] OR \"menopause transition\"[tiab] OR menopaus*[ti] OR \"vasomotor symptoms\"[tiab] OR \"hot flashes\"[tiab] OR \"hot flushes\"[tiab] OR \"menopausal hormone therapy\"[tiab] OR \"hormone replacement therapy\"[ti] OR fezolinetant[tiab] OR elinzanetant[tiab])"
+  },
+  {
+   "id": "longevity",
+   "name": "Женское долголетие",
+   "about": "Что связано со здоровой и долгой жизнью женщин: старение яичников и организма, движение, сила, сон, питание, сердце, кости, мозг, профилактика.",
+   "query": "((longevity[tiab] OR healthspan[tiab] OR \"healthy aging\"[tiab] OR \"healthy ageing\"[tiab] OR \"biological age\"[tiab] OR \"epigenetic clock*\"[tiab] OR \"ovarian aging\"[tiab] OR \"ovarian ageing\"[tiab] OR \"all-cause mortality\"[ti] OR \"life expectancy\"[ti] OR frailty[ti] OR sarcopenia[ti] OR \"resistance training\"[tiab] OR \"physical activity\"[ti] OR osteoporosis[ti] OR dementia[ti]) AND (women[tiab] OR female*[tiab] OR \"sex differences\"[tiab] OR \"sex-specific\"[tiab]))"
+  },
+  {
+   "id": "supplements",
+   "name": "Добавки",
+   "about": "Биологически активные добавки: витамины, минералы, омега-3, креатин, коллаген, пробиотики и другие. Польза и вред у людей.",
+   "query": "(\"Dietary Supplements\"[mh] OR supplementation[ti] OR supplement*[ti] OR multivitamin*[tiab] OR \"vitamin D\"[ti] OR \"omega-3\"[ti] OR \"n-3 fatty acid*\"[ti] OR creatine[ti] OR magnesium[ti] OR collagen[ti] OR probiotic*[ti] OR \"coenzyme Q10\"[tiab] OR nicotinamide[ti] OR NMN[ti] OR \"nicotinamide riboside\"[tiab] OR urolithin[tiab] OR inositol[tiab] OR \"folic acid\"[ti] OR isoflavone*[tiab] OR melatonin[ti] OR ashwagandha[tiab] OR \"iron supplement*\"[tiab]) AND (humans[mh] OR women[tiab] OR adults[tiab] OR participants[tiab] OR patients[tiab])"
+  },
+  {
+   "id": "cosmetics",
+   "name": "Уход за кожей",
+   "about": "Средства для кожи и волос: солнцезащита, ретиноиды, пептиды, витамин C, ниацинамид, пигментация, безопасность состава, в том числе при беременности.",
+   "query": "((topical[tiab] OR cosmetic*[tiab] OR cosmeceutical*[tiab] OR cream[tiab] OR serum[ti] OR sunscreen*[tiab] OR photoprotection[tiab] OR retinoid*[tiab] OR retinol[tiab] OR tretinoin[tiab] OR niacinamide[tiab] OR peptide*[ti] OR \"tranexamic acid\"[tiab] OR minoxidil[tiab]) AND (\"Skin Aging\"[mh] OR photoaging[tiab] OR photoageing[tiab] OR \"skin aging\"[tiab] OR \"skin ageing\"[tiab] OR wrinkle*[tiab] OR melasma[tiab] OR hyperpigmentation[tiab] OR rosacea[tiab] OR \"skin barrier\"[tiab] OR \"hair loss\"[tiab] OR \"pattern hair\"[tiab] OR sunscreen*[ti]))"
+  },
+  {
+   "id": "devices",
+   "name": "Аппаратные процедуры",
+   "about": "Аппаратное и инъекционное омоложение: лазеры, радиоволны, сфокусированный ультразвук, микроиглы, свет, ботулотоксин, филлеры. Эффект и осложнения.",
+   "query": "((laser*[tiab] OR radiofrequency[tiab] OR microneedl*[tiab] OR \"focused ultrasound\"[tiab] OR \"microfocused ultrasound\"[tiab] OR \"intense pulsed light\"[tiab] OR photobiomodulation[tiab] OR electroporation[tiab] OR \"light-emitting diode\"[tiab] OR \"energy-based device*\"[tiab] OR botulinum[tiab] OR filler*[tiab] OR \"platelet-rich plasma\"[tiab] OR polynucleotide*[tiab]) AND (\"Skin Aging\"[mh] OR rejuvenation[tiab] OR wrinkle*[tiab] OR laxity[tiab] OR tightening[tiab] OR aesthetic*[tiab] OR photoaging[tiab] OR photoaged[tiab] OR \"facial aging\"[tiab] OR \"glabellar lines\"[tiab] OR scar*[ti] OR melasma[tiab]))"
+  }
+ ],
+ "active": [
+  {
+   "id": "lancet",
+   "name": "The Lancet и журналы семьи Lancet",
+   "home": "https://www.thelancet.com/",
+   "about": "Один из старейших и самых цитируемых медицинских журналов и его специализированные издания.",
+   "group": "Ведущие медицинские журналы",
+   "ta": [
+    "Lancet",
+    "Lancet Diabetes Endocrinol",
+    "Lancet Healthy Longev",
+    "Lancet Public Health",
+    "Lancet Glob Health",
+    "Lancet Neurol",
+    "Lancet Psychiatry",
+    "Lancet Oncol",
+    "Lancet Reg Health Eur",
+    "Lancet Reg Health Am",
+    "EClinicalMedicine",
+    "Lancet Obstet Gynaecol Womens Health"
+   ]
+  },
+  {
+   "id": "nejm",
+   "name": "New England Journal of Medicine",
+   "home": "https://www.nejm.org/",
+   "about": "Публикует испытания, которые меняют врачебную практику.",
+   "group": "Ведущие медицинские журналы",
+   "ta": [
+    "N Engl J Med",
+    "NEJM Evid"
+   ]
+  },
+  {
+   "id": "jama",
+   "name": "JAMA и журналы семьи JAMA",
+   "home": "https://jamanetwork.com/",
+   "about": "Журналы Американской медицинской ассоциации.",
+   "group": "Ведущие медицинские журналы",
+   "ta": [
+    "JAMA",
+    "JAMA Intern Med",
+    "JAMA Netw Open",
+    "JAMA Cardiol",
+    "JAMA Neurol",
+    "JAMA Psychiatry",
+    "JAMA Dermatol",
+    "JAMA Surg"
+   ]
+  },
+  {
+   "id": "bmj",
+   "name": "The BMJ",
+   "home": "https://www.bmj.com/",
+   "about": "Журнал Британской медицинской ассоциации.",
+   "group": "Ведущие медицинские журналы",
+   "ta": [
+    "BMJ",
+    "BMJ Med"
+   ]
+  },
+  {
+   "id": "cochrane",
+   "name": "Кокрейновские обзоры",
+   "home": "https://www.cochranelibrary.com/",
+   "about": "Систематические обзоры по строгому общему методу: сводят все испытания по одному вопросу.",
+   "group": "Ведущие медицинские журналы",
+   "ta": [
+    "Cochrane Database Syst Rev"
+   ]
+  },
+  {
+   "id": "nature",
+   "name": "Nature, Nature Medicine, Nature Aging",
+   "home": "https://www.nature.com/",
+   "about": "Ведущие журналы издательства Nature.",
+   "group": "Ведущие медицинские журналы",
+   "ta": [
+    "Nature",
+    "Nat Med",
+    "Nat Aging",
+    "Nat Metab"
+   ]
+  },
+  {
+   "id": "science",
+   "name": "Science и Cell",
+   "home": "https://www.science.org/",
+   "about": "Ведущие журналы о биологии. Часто опыты на клетках и животных: это видно на карточке.",
+   "group": "Ведущие медицинские журналы",
+   "ta": [
+    "Science",
+    "Sci Transl Med",
+    "Cell",
+    "Cell Metab"
+   ]
+  },
+  {
+   "id": "annals",
+   "name": "Annals of Internal Medicine",
+   "home": "https://www.acpjournals.org/journal/aim",
+   "about": "Журнал Американской коллегии врачей.",
+   "group": "Ведущие медицинские журналы",
+   "ta": [
+    "Ann Intern Med"
+   ]
+  },
+  {
+   "id": "plosmed",
+   "name": "PLOS Medicine",
+   "home": "https://journals.plos.org/plosmedicine/",
+   "about": "Рецензируемый журнал с открытым доступом.",
+   "group": "Ведущие медицинские журналы",
+   "ta": [
+    "PLoS Med"
+   ]
+  },
+  {
+   "id": "ajog",
+   "name": "American Journal of Obstetrics and Gynecology",
+   "home": "https://www.ajog.org/",
+   "about": "Один из главных журналов об акушерстве и гинекологии.",
+   "group": "Беременность, роды, фертильность",
+   "ta": [
+    "Am J Obstet Gynecol",
+    "Am J Obstet Gynecol MFM"
+   ],
+   "topics": [
+    "pregnancy",
+    "birth",
+    "late_fertility",
+    "perimenopause"
+   ]
+  },
+  {
+   "id": "obgyn",
+   "name": "Obstetrics & Gynecology",
+   "home": "https://journals.lww.com/greenjournal",
+   "about": "Журнал Американской коллегии акушеров и гинекологов, печатает её рекомендации.",
+   "group": "Беременность, роды, фертильность",
+   "ta": [
+    "Obstet Gynecol"
+   ],
+   "topics": [
+    "pregnancy",
+    "birth",
+    "late_fertility",
+    "perimenopause"
+   ]
+  },
+  {
+   "id": "bjog",
+   "name": "BJOG",
+   "home": "https://obgyn.onlinelibrary.wiley.com/journal/14710528",
+   "about": "Журнал Британской королевской коллегии акушеров и гинекологов.",
+   "group": "Беременность, роды, фертильность",
+   "ta": [
+    "BJOG"
+   ],
+   "topics": [
+    "pregnancy",
+    "birth",
+    "late_fertility",
+    "perimenopause"
+   ]
+  },
+  {
+   "id": "uog",
+   "name": "Ultrasound in Obstetrics & Gynecology",
+   "home": "https://obgyn.onlinelibrary.wiley.com/journal/14690705",
+   "about": "Обследования во время беременности.",
+   "group": "Беременность, роды, фертильность",
+   "ta": [
+    "Ultrasound Obstet Gynecol"
+   ],
+   "topics": [
+    "pregnancy",
+    "birth",
+    "late_fertility"
+   ]
+  },
+  {
+   "id": "humrep",
+   "name": "Human Reproduction",
+   "home": "https://academic.oup.com/humrep",
+   "about": "Журналы Европейского общества репродукции человека.",
+   "group": "Беременность, роды, фертильность",
+   "ta": [
+    "Hum Reprod",
+    "Hum Reprod Update",
+    "Hum Reprod Open"
+   ],
+   "topics": [
+    "pregnancy",
+    "birth",
+    "late_fertility",
+    "longevity",
+    "supplements"
+   ]
+  },
+  {
+   "id": "fertstert",
+   "name": "Fertility and Sterility",
+   "home": "https://www.fertstert.org/",
+   "about": "Журнал Американского общества репродуктивной медицины.",
+   "group": "Беременность, роды, фертильность",
+   "ta": [
+    "Fertil Steril"
+   ],
+   "topics": [
+    "pregnancy",
+    "birth",
+    "late_fertility",
+    "supplements"
+   ]
+  },
+  {
+   "id": "menopause",
+   "name": "Menopause",
+   "home": "https://journals.lww.com/menopausejournal",
+   "about": "Журнал The Menopause Society, печатает её официальные позиции.",
+   "group": "Менопауза, старение, питание",
+   "ta": [
+    "Menopause"
+   ],
+   "topics": [
+    "perimenopause",
+    "longevity",
+    "supplements",
+    "late_fertility"
+   ]
+  },
+  {
+   "id": "climacteric",
+   "name": "Climacteric",
+   "home": "https://www.tandfonline.com/journals/icmt20",
+   "about": "Журнал Международного общества менопаузы.",
+   "group": "Менопауза, старение, питание",
+   "ta": [
+    "Climacteric"
+   ],
+   "topics": [
+    "perimenopause",
+    "longevity",
+    "supplements",
+    "late_fertility"
+   ]
+  },
+  {
+   "id": "jcem",
+   "name": "Journal of Clinical Endocrinology & Metabolism",
+   "home": "https://academic.oup.com/jcem",
+   "about": "Журнал Эндокринологического общества, печатает его рекомендации.",
+   "group": "Менопауза, старение, питание",
+   "ta": [
+    "J Clin Endocrinol Metab"
+   ],
+   "topics": [
+    "perimenopause",
+    "longevity",
+    "supplements",
+    "late_fertility"
+   ]
+  },
+  {
+   "id": "circulation",
+   "name": "Circulation и European Heart Journal",
+   "home": "https://www.ahajournals.org/journal/circ",
+   "about": "Ведущие журналы о сердце и сосудах.",
+   "group": "Менопауза, старение, питание",
+   "ta": [
+    "Circulation",
+    "Eur Heart J",
+    "J Am Coll Cardiol"
+   ],
+   "topics": [
+    "perimenopause",
+    "longevity",
+    "supplements",
+    "pregnancy",
+    "birth"
+   ]
+  },
+  {
+   "id": "ajcn",
+   "name": "American Journal of Clinical Nutrition",
+   "home": "https://ajcn.nutrition.org/",
+   "about": "Журнал Американского общества питания.",
+   "group": "Менопауза, старение, питание",
+   "ta": [
+    "Am J Clin Nutr"
+   ],
+   "topics": [
+    "perimenopause",
+    "longevity",
+    "supplements",
+    "pregnancy"
+   ]
+  },
+  {
+   "id": "bjd",
+   "name": "British Journal of Dermatology",
+   "home": "https://academic.oup.com/bjd",
+   "about": "Журнал Британской ассоциации дерматологов.",
+   "group": "Кожа и аппаратные процедуры",
+   "ta": [
+    "Br J Dermatol"
+   ],
+   "topics": [
+    "cosmetics",
+    "devices"
+   ]
+  },
+  {
+   "id": "jaad",
+   "name": "Journal of the American Academy of Dermatology",
+   "home": "https://www.jaad.org/",
+   "about": "Журнал Американской академии дерматологии.",
+   "group": "Кожа и аппаратные процедуры",
+   "ta": [
+    "J Am Acad Dermatol"
+   ],
+   "topics": [
+    "cosmetics",
+    "devices"
+   ]
+  },
+  {
+   "id": "jeadv",
+   "name": "JEADV",
+   "home": "https://onlinelibrary.wiley.com/journal/14683083",
+   "about": "Журнал Европейской академии дерматологии и венерологии.",
+   "group": "Кожа и аппаратные процедуры",
+   "ta": [
+    "J Eur Acad Dermatol Venereol"
+   ],
+   "topics": [
+    "cosmetics",
+    "devices"
+   ]
+  },
+  {
+   "id": "dermsurg",
+   "name": "Dermatologic Surgery",
+   "home": "https://journals.lww.com/dermatologicsurgery",
+   "about": "Журнал Американского общества дерматологической хирургии: лазеры, инъекции, осложнения.",
+   "group": "Кожа и аппаратные процедуры",
+   "ta": [
+    "Dermatol Surg"
+   ],
+   "topics": [
+    "cosmetics",
+    "devices"
+   ]
+  },
+  {
+   "id": "lsm",
+   "name": "Lasers in Surgery and Medicine",
+   "home": "https://onlinelibrary.wiley.com/journal/10969101",
+   "about": "Журнал Американского общества лазерной медицины и хирургии.",
+   "group": "Кожа и аппаратные процедуры",
+   "ta": [
+    "Lasers Surg Med"
+   ],
+   "topics": [
+    "cosmetics",
+    "devices"
+   ]
+  },
+  {
+   "id": "prs",
+   "name": "Plastic and Reconstructive Surgery",
+   "home": "https://journals.lww.com/plasreconsurg",
+   "about": "Журнал Американского общества пластических хирургов.",
+   "group": "Кожа и аппаратные процедуры",
+   "ta": [
+    "Plast Reconstr Surg"
+   ],
+   "topics": [
+    "devices"
+   ]
+  },
+  {
+   "id": "asj",
+   "name": "Aesthetic Surgery Journal",
+   "home": "https://academic.oup.com/asj",
+   "about": "Журнал The Aesthetic Society.",
+   "group": "Кожа и аппаратные процедуры",
+   "ta": [
+    "Aesthet Surg J"
+   ],
+   "topics": [
+    "devices"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "medRxiv, bioRxiv и другие препринты",
+   "reason": "Работы ещё не проверены независимыми учёными"
+  },
+  {
+   "name": "Новости, пресс-релизы, блоги, подкасты",
+   "reason": "Пересказ, часто громче самой работы"
+  },
+  {
+   "name": "Сайты клиник и производителей косметики, добавок и аппаратов",
+   "reason": "Прямой интерес в продаже"
+  },
+  {
+   "name": "Письма, комментарии и колонки редакторов",
+   "reason": "Мнение, даже если журнал сильный"
+  },
+  {
+   "name": "Описания отдельных случаев",
+   "reason": "По одному человеку нельзя судить об остальных"
+  },
+  {
+   "name": "Протоколы испытаний без результатов",
+   "reason": "Результата ещё нет"
+  },
+  {
+   "name": "Отозванные статьи",
+   "reason": "Журнал сам признал их недостоверными"
+  },
+  {
+   "name": "Журналы вне списка",
+   "reason": "Белый список короткий намеренно: лучше меньше статей, но сильнее"
+  }
+ ]
+}

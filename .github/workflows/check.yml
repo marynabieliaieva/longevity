@@ -1,0 +1,23 @@
+name: Проверка поиска
+
+# Без модели и секретов: тесты и живой поиск в PubMed. Показывает, какие статьи увидит отборщик.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "tests/**", "site/data/sources.json", ".github/workflows/check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover -s tests
+      - run: python scripts/digest.py --dry-run
