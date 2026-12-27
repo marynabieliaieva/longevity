@@ -104,7 +104,7 @@ function card(it) {
       it.outcome && el("div", { class: "outcome" }, el("h4", {}, "Итог"), el("p", {}, it.outcome)),
       section("Как это использовать", it.practice),
       it.terms?.length ? [el("h4", {}, "Термины"), el("dl", {}, it.terms.flatMap(t => [el("dt", {}, t.term), el("dd", {}, t.meaning)]))] : [],
-      el("p", { class: "orig" }, evText + " " + (it.basis === "abstract" ? "Полный текст закрыт, пересказ сделан по аннотации. " : "") + authors + "Оригинал: ", el("span", { lang: "en" }, it.title)),
+      el("p", { class: "orig" }, evText + " " + (it.basis === "abstract" ? "Пересказ сделан по аннотации, без полного текста. " : "") + authors + "Оригинал: ", el("span", { lang: "en" }, it.title)),
       el("p", { class: "orig" }, "Пересказ не заменяет врача: лекарства, гормоны, добавки и процедуры обсуждайте с ним."),
       el("div", { class: "acts" }, done, save, link(it.url, "Открыть оригинал"), share)));
   return box;

@@ -5,6 +5,8 @@ import stat
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest import mock
 
@@ -87,7 +89,7 @@ class Search(unittest.TestCase):
             if "vitamin" in p["term"]:
                 raise RuntimeError("503")
             return json.dumps({"esearchresult": {"idlist": ["5", "6"]}})
-        with mock.patch.object(d, "get", fake), mock.patch.object(d.time, "sleep"):
+        with mock.patch.object(d, "get", fake), mock.patch.object(d.time, "sleep"), redirect_stdout(StringIO()):
             got, health = d.collect(CFG, {"items": {"pm6": "2026-12-25"}, "topics": {}})
         self.assertEqual([(i["id"], i["topics"]) for i in got], [("pm5", ["birth"])])
         self.assertEqual((health["birth"]["ok"], health["supplements"]["ok"]), (True, False))
