@@ -112,7 +112,7 @@ import json, sys
 p = sys.stdin.read(); a = sys.argv
 assert a[a.index("--tools") + 1] == "", "у модели не должно быть инструментов"
 if "picks" in a[a.index("--json-schema") + 1]:
-    o = {"picks": [{"n": n, "category": "birth", "is_research": True} for n in (0, 0, 99, 1, 2, 3) if "- birth:" in p] + [{"n": 3, "category": "supplements", "is_research": False}]}
+    o = {"picks": [{"n": n, "category": "birth", "is_research": True} for n in (0, 0, 99, 1, 2, 3)] + [{"n": 3, "category": "supplements", "is_research": False}]}
 else:
     o = {"is_research": True, "design": "observational", "title_ru": "Название", "gist": "Вывод.", "what": "Что.", "why": "Зачем.", "how": ["1 240 женщин.", "888 женщин."],
          "results": [{"head": "Риск", "text": "0,57."}, {"head": "Рост", "text": "На 999%."}], "nuances": ["Хуже на 777%."],
@@ -145,10 +145,10 @@ class WholeRun(unittest.TestCase):
                     mock.patch.object(d.time, "sleep"), mock.patch.object(sys, "argv", ["digest"]):
                 self.assertEqual(d.main(), 0)
                 items = json.loads((data / "days" / f"{today}.json").read_text())["items"]
-                self.assertEqual([i["id"] for i in items], ["pm1", "pm2", "pm3"])  # новая тема: не больше трёх
+                self.assertEqual([i["id"] for i in items], ["pm1", "pm2", "pm3", "pm4"])  # число карточек не ограничено
                 self.assertEqual((items[0]["results"], items[0]["how"], items[0]["nuances"]),
                                  ([{"head": "Риск", "text": "0,57."}], ["1 240 женщин."], []))
-                self.assertEqual([(i["design"], i["basis"]) for i in items], [("rct", "full"), ("observational", "abstract"), ("observational", "abstract")])
+                self.assertEqual([(i["design"], i["basis"]) for i in items], [("rct", "full"), *[("observational", "abstract")] * 3])
                 self.assertEqual(d.main(), 0)  # повторный запуск не создаёт дублей
                 ids = [i["id"] for i in json.loads((data / "days" / f"{today}.json").read_text())["items"]]
                 self.assertEqual(len(ids), len(set(ids)))

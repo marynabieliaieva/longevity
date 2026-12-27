@@ -31,10 +31,9 @@ API = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 
 WINDOW_DAYS = 14       # за сколько дней смотрим поступления в PubMed
 FIRST_DAYS = 365       # новая тема начинается с лучшего за год
-MAX_ITEMS = 10         # карточек в день
-PER_TOPIC = 2          # не больше стольких карточек на одну тему в день
-PER_NEW = 3            # карточек в новую тему при первом запуске, сверх дневных
-MAX_FOUND = 60         # статей на тему показываем отборщику
+MAX_FOUND = 200        # статей на тему за один поиск
+CHUNK = 60             # статей в одном запросе к отборщику
+MAX_MINUTES = 150      # дольше не работаем: что не успели, выйдет завтра
 MAX_TEXT = 110_000     # символов полного текста на одну публикацию
 DESIGNS = ("guideline", "review", "rct", "trial", "observational", "lab")
 SKIP_TYPES = ("Editorial", "Letter", "Comment", "News", "Retracted Publication", "Retraction of Publication",
@@ -200,7 +199,7 @@ SYSTEM = (
 
 
 def pick_schema(topics: list[dict]) -> dict:
-    return {"type": "object", "required": ["picks"], "properties": {"picks": {"type": "array", "maxItems": 16, "items": {
+    return {"type": "object", "required": ["picks"], "properties": {"picks": {"type": "array", "items": {
         "type": "object", "required": ["n", "category", "is_research"], "properties": {
             "n": {"type": "integer"}, "category": {"type": "string", "enum": [t["id"] for t in topics]},
             "is_research": {"type": "boolean"}}}}}}
@@ -253,7 +252,8 @@ def pick(cands: list[dict], topics: list[dict], model: str) -> list[dict]:
         return []
     listing = "\n\n".join(block(c, n, c["abstract"][:1300]) for n, c in enumerate(cands))
     about = "\n".join(f"- {t['id']}: {t['name']}. {t['about']}" for t in topics)
-    out = ask(f"""Ниже новые статьи рецензируемых журналов. Выбери до 16 самых важных, от важнейшей к менее важной.
+    out = ask(f"""Ниже новые статьи рецензируемых журналов. Выбери все, которые стоит прочитать, от важнейшей к менее важной.
+Количество не ограничено: подходят десять — верни десять, не подходит ни одна — верни пустой список. Слабые не добирай.
 
 Читатель — женщина старше 35 лет без медицинского образования. Темы (поле category):
 {about}
@@ -263,7 +263,6 @@ def pick(cands: list[dict], topics: list[dict], model: str) -> list[dict]:
 - Сначала то, что может изменить решение женщины или её врача: клинические рекомендации, систематические обзоры,
   крупные рандомизированные испытания, большие когорты. Опыты на животных и клетках — только если они действительно
   важны и ничего сильнее по теме нет.
-- Охвати как можно больше тем. На одну тему — не больше трёх статей, если тем несколько.
 - Не бери: мнения, обзоры без описанного метода поиска, протоколы без результатов, описания отдельных случаев,
   работы только о мужчинах или детях, узкие лабораторные вопросы, работы не по темам списка.
 - Добавки, косметика и аппараты: предпочитай сравнение с плацебо или контролем. Маленькая работа без контроля не нужна.
@@ -271,14 +270,12 @@ def pick(cands: list[dict], topics: list[dict], model: str) -> list[dict]:
 is_research = false, если сомневаешься, что в работе есть собственный метод и результат или это официальная рекомендация.
 
 {listing}""", pick_schema(topics), model)
-    res, used, per = [], set(), {}
+    res, used = [], set()
     for p in out["picks"]:
         n = p["n"]
-        if not p["is_research"] or n in used or not 0 <= n < len(cands) or len(topics) > 1 and per.get(p["category"], 0) >= PER_TOPIC + 1:
-            continue
-        used.add(n)
-        per[p["category"]] = per.get(p["category"], 0) + 1
-        res.append({**cands[n], "category": p["category"]})
+        if p["is_research"] and n not in used and 0 <= n < len(cands):
+            used.add(n)
+            res.append({**cands[n], "category": p["category"]})
     return res
 
 
@@ -461,19 +458,26 @@ def main() -> int:
         return 1
 
     model = os.environ.get("DIGEST_MODEL") or "sonnet"
+    started = time.monotonic()
     done: list[dict] = []
-    tried: set[str] = set()
-    errors = 0
-
-    def take(picked: list[dict], total: int, per_topic: int) -> None:
-        nonlocal errors
-        got: list[str] = []
+    tried = errors = 0
+    for n in range(0, len(cands), CHUNK):
+        part = cands[n:n + CHUNK]
+        try:
+            picked = pick(part, cfg["topics"], model)
+        except RuntimeError as e:
+            tried, errors = tried + 1, errors + 1
+            print(f"::warning::отбор: {e}")
+            continue  # эту часть предложим снова завтра
+        chosen = {i["id"] for i in picked}
+        # Отклонённое больше не предлагаем: иначе слабые статьи пробовали бы пройти каждый день.
+        seen["items"].update({c["id"]: today.isoformat() for c in part if c["id"] not in chosen})
+        print(f"Отобрано {len(picked)} из {len(part)}")
         for it in picked:
-            if len(got) >= total:
-                break
-            if it["id"] in tried or got.count(it["category"]) >= per_topic:
+            if time.monotonic() - started > MAX_MINUTES * 60:
+                print(f"  не успели, выйдет завтра: {it['title'][:80]}")
                 continue
-            tried.add(it["id"])
+            tried += 1
             print(f"Читаю: {it['title'][:100]}")
             try:
                 card = summarize(it, model)
@@ -484,16 +488,7 @@ def main() -> int:
             seen["items"][it["id"]] = today.isoformat()
             if card:
                 done.append(card)
-                got.append(it["category"])
-
-    new = [t for t in cfg["topics"] if t["id"] not in seen["topics"] and health[t["id"]]["ok"]]
-    for t in new:  # новую тему наполняем отдельно, чтобы её не вытеснили остальные
-        print(f"Новая тема: {t['name']}")
-        take(pick([c for c in cands if t["id"] in c["topics"] and c["id"] not in tried], [t], model), PER_NEW, PER_NEW)
-    old = {t["id"] for t in cfg["topics"]} - {t["id"] for t in new}
-    rest = [c for c in cands if old & set(c["topics"]) and c["id"] not in tried]
-    take(pick(rest, [t for t in cfg["topics"] if t["id"] in old], model), MAX_ITEMS, PER_TOPIC)
-    if tried and errors == len(tried):
+    if tried and errors == tried:
         print("::error::Модель не ответила ни по одной публикации")
         return 1
     horizon = (today - timedelta(days=400)).isoformat()
