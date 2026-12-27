@@ -1,43 +1,59 @@
 {
- "updated": "2026-12-27T16:01:31+00:00",
+ "updated": "2026-12-27T16:18:53+00:00",
  "days": [
   {
    "day": "2026-12-27",
-   "count": 10
+   "count": 32
   }
  ],
  "health": {
-  "pregnancy": {
+  "hormones": {
    "ok": true,
-   "found": 4
-  },
-  "birth": {
-   "ok": true,
-   "found": 12
-  },
-  "late_fertility": {
-   "ok": true,
-   "found": 14
+   "found": 60
   },
   "perimenopause": {
    "ok": true,
-   "found": 53
+   "found": 60
   },
   "longevity": {
    "ok": true,
-   "found": 26
+   "found": 60
+  },
+  "training": {
+   "ok": true,
+   "found": 60
+  },
+  "nutrition": {
+   "ok": true,
+   "found": 60
+  },
+  "prevention": {
+   "ok": true,
+   "found": 60
   },
   "supplements": {
    "ok": true,
-   "found": 23
+   "found": 2
   },
   "cosmetics": {
    "ok": true,
-   "found": 9
+   "found": 54
   },
   "devices": {
    "ok": true,
-   "found": 23
+   "found": 2
+  },
+  "late_fertility": {
+   "ok": true,
+   "found": 0
+  },
+  "birth": {
+   "ok": true,
+   "found": 1
+  },
+  "pregnancy": {
+   "ok": true,
+   "found": 0
   }
  }
 }
