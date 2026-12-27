@@ -1,5 +1,5 @@
 // Сначала сеть, затем сохранённая копия: свежий выпуск виден сразу, без интернета открывается последний прочитанный.
-const NAME = "longevity-v3";
+const NAME = "longevity-v4";
 const SHELL = ["./", "styles.css", "app.js", "manifest.webmanifest", "icons/icon-192.png",
   "fonts/golos-text-cyrillic-wght-normal.woff2", "fonts/golos-text-latin-wght-normal.woff2",
   "fonts/unbounded-cyrillic-wght-normal.woff2", "fonts/unbounded-latin-wght-normal.woff2",

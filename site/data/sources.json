@@ -1,30 +1,6 @@
 {
  "topics": [
   {
-   "id": "pregnancy",
-   "name": "Беременность после 35",
-   "about": "Течение и риски беременности у женщин 35 лет и старше: осложнения, обследования, профилактика.",
-   "query": "(pregnan*[tiab] OR prenatal[tiab] OR preeclampsia[tiab] OR \"pre-eclampsia\"[tiab] OR stillbirth[tiab] OR miscarriage[tiab] OR \"gestational diabetes\"[tiab]) AND (\"Maternal Age\"[mh] OR \"advanced maternal age\"[tiab] OR \"maternal age\"[ti] OR \"older mothers\"[tiab] OR \"older women\"[ti] OR \"aged 35\"[tiab] OR \"aged 40\"[tiab] OR \"aged 45\"[tiab] OR \"35 years or older\"[tiab] OR \"40 years or older\"[tiab] OR \"very advanced maternal\"[tiab] OR \"delayed childbearing\"[tiab])"
-  },
-  {
-   "id": "birth",
-   "name": "Поздние роды и восстановление",
-   "about": "Роды у женщин 35 лет и старше и восстановление после родов: кесарево сечение, тазовое дно, кровопотеря, сон, настроение, грудное вскармливание, возврат к нагрузкам. Работы о восстановлении подходят, даже если возраст не выделен.",
-   "query": "((labor[ti] OR labour[ti] OR delivery[ti] OR birth[ti] OR cesarean[tiab] OR caesarean[tiab]) AND (\"Maternal Age\"[mh] OR \"advanced maternal age\"[tiab] OR \"maternal age\"[ti] OR \"older mothers\"[tiab] OR \"older women\"[ti] OR \"aged 35\"[tiab] OR \"aged 40\"[tiab] OR \"aged 45\"[tiab] OR \"35 years or older\"[tiab] OR \"40 years or older\"[tiab] OR \"very advanced maternal\"[tiab] OR \"delayed childbearing\"[tiab])) OR ((postpartum[ti] OR postnatal[ti] OR \"after childbirth\"[ti] OR \"after birth\"[ti] OR puerper*[ti]) AND (recover*[tiab] OR \"pelvic floor\"[tiab] OR exercise[tiab] OR depression[tiab] OR anemia[tiab] OR anaemia[tiab] OR hypertens*[tiab] OR hemorrhage[tiab] OR haemorrhage[tiab] OR pain[tiab] OR diastasis[tiab] OR sleep[tiab] OR bone[tiab]))"
-  },
-  {
-   "id": "late_fertility",
-   "name": "Беременность в перименопаузу",
-   "about": "Зачатие и беременность в 40–50 лет и при снижении запаса яйцеклеток: собственные и донорские яйцеклетки, экстракорпоральное оплодотворение, подготовка эндометрия, исходы.",
-   "query": "(\"oocyte donation\"[tiab] OR \"donor oocyte*\"[tiab] OR \"donor egg*\"[tiab] OR \"egg donation\"[tiab] OR \"diminished ovarian reserve\"[tiab] OR \"poor ovarian response\"[tiab] OR \"ovarian reserve\"[ti] OR \"frozen embryo transfer\"[tiab] OR \"endometrial preparation\"[tiab] OR ((IVF[tiab] OR \"in vitro fertilization\"[tiab] OR \"in vitro fertilisation\"[tiab] OR fertility[ti] OR conception[ti]) AND (\"female age\"[tiab] OR \"maternal age\"[tiab] OR \"aged 40\"[tiab] OR \"40 years\"[tiab] OR \"older women\"[tiab] OR perimenopaus*[tiab] OR \"ovarian aging\"[tiab] OR \"ovarian ageing\"[tiab])))"
-  },
-  {
-   "id": "perimenopause",
-   "name": "Перименопауза",
-   "about": "Переход к менопаузе: симптомы, гормональная и негормональная терапия, сон, мозг, кости, сердце, обмен веществ.",
-   "query": "(perimenopaus*[tiab] OR \"menopausal transition\"[tiab] OR \"menopause transition\"[tiab] OR menopaus*[ti] OR \"vasomotor symptoms\"[tiab] OR \"hot flashes\"[tiab] OR \"hot flushes\"[tiab] OR \"menopausal hormone therapy\"[tiab] OR \"hormone replacement therapy\"[ti] OR fezolinetant[tiab] OR elinzanetant[tiab])"
-  },
-  {
    "id": "longevity",
    "name": "Женское долголетие",
    "about": "Что связано со здоровой и долгой жизнью женщин: старение яичников и организма, движение, сила, сон, питание, сердце, кости, мозг, профилактика.",
@@ -47,6 +23,30 @@
    "name": "Аппаратные процедуры",
    "about": "Аппаратное и инъекционное омоложение: лазеры, радиоволны, сфокусированный ультразвук, микроиглы, свет, ботулотоксин, филлеры. Эффект и осложнения.",
    "query": "((laser*[tiab] OR radiofrequency[tiab] OR microneedl*[tiab] OR \"focused ultrasound\"[tiab] OR \"microfocused ultrasound\"[tiab] OR \"intense pulsed light\"[tiab] OR photobiomodulation[tiab] OR electroporation[tiab] OR \"light-emitting diode\"[tiab] OR \"energy-based device*\"[tiab] OR botulinum[tiab] OR filler*[tiab] OR \"platelet-rich plasma\"[tiab] OR polynucleotide*[tiab]) AND (\"Skin Aging\"[mh] OR rejuvenation[tiab] OR wrinkle*[tiab] OR laxity[tiab] OR tightening[tiab] OR aesthetic*[tiab] OR photoaging[tiab] OR photoaged[tiab] OR \"facial aging\"[tiab] OR \"glabellar lines\"[tiab] OR scar*[ti] OR melasma[tiab]))"
+  },
+  {
+   "id": "perimenopause",
+   "name": "Перименопауза",
+   "about": "Переход к менопаузе: симптомы, гормональная и негормональная терапия, сон, мозг, кости, сердце, обмен веществ.",
+   "query": "(perimenopaus*[tiab] OR \"menopausal transition\"[tiab] OR \"menopause transition\"[tiab] OR menopaus*[ti] OR \"vasomotor symptoms\"[tiab] OR \"hot flashes\"[tiab] OR \"hot flushes\"[tiab] OR \"menopausal hormone therapy\"[tiab] OR \"hormone replacement therapy\"[ti] OR fezolinetant[tiab] OR elinzanetant[tiab])"
+  },
+  {
+   "id": "late_fertility",
+   "name": "Беременность в перименопаузу",
+   "about": "Зачатие и беременность в 40–50 лет и при снижении запаса яйцеклеток: собственные и донорские яйцеклетки, экстракорпоральное оплодотворение, подготовка эндометрия, исходы.",
+   "query": "(\"oocyte donation\"[tiab] OR \"donor oocyte*\"[tiab] OR \"donor egg*\"[tiab] OR \"egg donation\"[tiab] OR \"diminished ovarian reserve\"[tiab] OR \"poor ovarian response\"[tiab] OR \"ovarian reserve\"[ti] OR \"frozen embryo transfer\"[tiab] OR \"endometrial preparation\"[tiab] OR ((IVF[tiab] OR \"in vitro fertilization\"[tiab] OR \"in vitro fertilisation\"[tiab] OR fertility[ti] OR conception[ti]) AND (\"female age\"[tiab] OR \"maternal age\"[tiab] OR \"aged 40\"[tiab] OR \"40 years\"[tiab] OR \"older women\"[tiab] OR perimenopaus*[tiab] OR \"ovarian aging\"[tiab] OR \"ovarian ageing\"[tiab])))"
+  },
+  {
+   "id": "birth",
+   "name": "Поздние роды и восстановление",
+   "about": "Роды у женщин 35 лет и старше и восстановление после родов: кесарево сечение, тазовое дно, кровопотеря, сон, настроение, грудное вскармливание, возврат к нагрузкам. Работы о восстановлении подходят, даже если возраст не выделен.",
+   "query": "((labor[ti] OR labour[ti] OR delivery[ti] OR birth[ti] OR cesarean[tiab] OR caesarean[tiab]) AND (\"Maternal Age\"[mh] OR \"advanced maternal age\"[tiab] OR \"maternal age\"[ti] OR \"older mothers\"[tiab] OR \"older women\"[ti] OR \"aged 35\"[tiab] OR \"aged 40\"[tiab] OR \"aged 45\"[tiab] OR \"35 years or older\"[tiab] OR \"40 years or older\"[tiab] OR \"very advanced maternal\"[tiab] OR \"delayed childbearing\"[tiab])) OR ((postpartum[ti] OR postnatal[ti] OR \"after childbirth\"[ti] OR \"after birth\"[ti] OR puerper*[ti]) AND (recover*[tiab] OR \"pelvic floor\"[tiab] OR exercise[tiab] OR depression[tiab] OR anemia[tiab] OR anaemia[tiab] OR hypertens*[tiab] OR hemorrhage[tiab] OR haemorrhage[tiab] OR pain[tiab] OR diastasis[tiab] OR sleep[tiab] OR bone[tiab]))"
+  },
+  {
+   "id": "pregnancy",
+   "name": "Беременность после 35",
+   "about": "Течение и риски беременности у женщин 35 лет и старше: осложнения, обследования, профилактика.",
+   "query": "(pregnan*[tiab] OR prenatal[tiab] OR preeclampsia[tiab] OR \"pre-eclampsia\"[tiab] OR stillbirth[tiab] OR miscarriage[tiab] OR \"gestational diabetes\"[tiab]) AND (\"Maternal Age\"[mh] OR \"advanced maternal age\"[tiab] OR \"maternal age\"[ti] OR \"older mothers\"[tiab] OR \"older women\"[ti] OR \"aged 35\"[tiab] OR \"aged 40\"[tiab] OR \"aged 45\"[tiab] OR \"35 years or older\"[tiab] OR \"40 years or older\"[tiab] OR \"very advanced maternal\"[tiab] OR \"delayed childbearing\"[tiab])"
   }
  ],
  "active": [

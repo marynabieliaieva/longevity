@@ -6,8 +6,9 @@ const DESIGN = {
   observational: ["Наблюдение", "За людьми наблюдали без вмешательства: видна связь, но не доказана причина."],
   lab: ["Животные или клетки", "Опыт на животных, клетках или тканях: у людей может быть иначе."],
 };
-const TOPICS = { pregnancy: "Беременность после 35", birth: "Роды и восстановление", late_fertility: "Беременность в перименопаузу",
-  perimenopause: "Перименопауза", longevity: "Долголетие", supplements: "Добавки", cosmetics: "Уход за кожей", devices: "Аппараты" };
+const TOPICS = { longevity: "Долголетие", supplements: "Добавки", cosmetics: "Уход за кожей", devices: "Аппараты", perimenopause: "Перименопауза",
+  late_fertility: "Беременность в перименопаузу", birth: "Роды и восстановление", pregnancy: "Беременность после 35" };
+const LAST = ["late_fertility", "birth", "pregnancy"];  // личные темы: в конце списка тем и в конце ленты
 
 const view = document.getElementById("view");
 const cache = new Map();
@@ -133,7 +134,8 @@ async function feed(want) {
   const idx = await json("index.json");
   if (!idx.days.length) return [el("p", { class: "empty" }, "Первый выпуск ещё готовится.")];
   const cur = idx.days.find(d => d.day === want) ?? idx.days[0];
-  const { items } = await json(`days/${cur.day}.json`);
+  const { items: all } = await json(`days/${cur.day}.json`);
+  const items = [...all].sort((a, b) => LAST.includes(a.category) - LAST.includes(b.category));
   for (const i of items) if (saved.has(i.id)) saved.set(i.id, i);  // пересказ мог обновиться
   store.set("saved", Object.fromEntries(saved));
   const box = el("div");
