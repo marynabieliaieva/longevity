@@ -45,6 +45,12 @@ class Parsing(unittest.TestCase):
         self.assertIn("0.57", i["abstract"])  # дробь Lancet с точкой посередине
         self.assertEqual(i["pmc"], "")  # номер из списка литературы — чужой
 
+    def test_journal_name(self):
+        for a, b in (("Climacteric : the journal of the International Menopause Society", "Climacteric"), ("Lancet (London, England)", "Lancet"),
+                     ("JAMA network open", "JAMA Network Open"), ("The lancet. Healthy longevity", "The Lancet. Healthy Longevity"),
+                     ("BMJ (Clinical research ed.)", "BMJ"), ("Annals of internal medicine", "Annals of Internal Medicine")):
+            self.assertEqual(d.journal(a), b)
+
     def test_open_text_link(self):
         self.assertEqual(self.parse(article(1, pmc="PMC77"))[0]["url"], "https://pmc.ncbi.nlm.nih.gov/articles/PMC77/")
 

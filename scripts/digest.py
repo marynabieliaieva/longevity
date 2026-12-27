@@ -33,7 +33,7 @@ WINDOW_DAYS = 14       # за сколько дней смотрим посту�
 FIRST_DAYS = 60        # то же при самом первом запуске, чтобы лента не была пустой
 MAX_ITEMS = 8          # карточек в день
 PER_TOPIC = 2          # не больше стольких карточек на одну тему в день
-MAX_FOUND = 40         # статей на тему показываем отборщику
+MAX_FOUND = 60         # статей на тему показываем отборщику
 MAX_TEXT = 110_000     # символов полного текста на одну публикацию
 DESIGNS = ("guideline", "review", "rct", "trial", "observational", "lab")
 SKIP_TYPES = ("Editorial", "Letter", "Comment", "News", "Retracted Publication", "Retraction of Publication",
@@ -105,6 +105,12 @@ def norm(s: str) -> str:
     return re.sub(r"[^a-z]+", " ", s.lower()).strip()
 
 
+def journal(title: str) -> str:
+    """«Climacteric : the journal of…» -> «Climacteric», «JAMA network open» -> «JAMA Network Open»."""
+    t = re.sub(r"\s*\(.*?\)", "", title.split(" : ")[0])
+    return re.sub(r"\b(?!(?:of|and|in|the|for)\b)[a-z]\w*", lambda m: m.group(0)[0].upper() + m.group(0)[1:], t).strip()
+
+
 def parse_pubmed(text: str, journals: dict[str, dict]) -> list[dict]:
     out = []
     for a in parse_xml(text).iter("PubmedArticle"):
@@ -130,7 +136,7 @@ def parse_pubmed(text: str, journals: dict[str, dict]) -> list[dict]:
         out.append({"id": f"pm{pmid}", "url": url, "title": flat(art.find("ArticleTitle")).rstrip("."),
                     "date": ymd(art.find("ArticleDate")) or ymd(entrez), "abstract": abstract,
                     "source": src["id"],
-                    "source_name": re.sub(r"\s*\(.*?\)", "", flat(art.find("Journal/Title"))) or src["name"], "design": design_of(types), "types": types, "pmc": pmc,
+                    "source_name": journal(flat(art.find("Journal/Title"))) or src["name"], "design": design_of(types), "types": types, "pmc": pmc,
                     "authors": [n for u in art.findall("AuthorList/Author")
                                 if (n := clean(f"{u.findtext('ForeName', '')} {u.findtext('LastName', '')}")
                                     or clean(u.findtext("CollectiveName", "")))]})
@@ -145,7 +151,7 @@ def journal_map(sources: list[dict]) -> dict[str, dict]:
 def search(topic: dict, sources: list[dict], days: int) -> list[str]:
     own = [s for s in sources if topic["id"] in s.get("topics", [topic["id"]])]
     where = " OR ".join(f'"{ta}"[ta]' for s in own for ta in s["ta"])
-    drop = " OR ".join(f'"{t}"[pt]' for t in SKIP_TYPES)
+    drop = " OR ".join(f'"{t}"[pt]' for t in SKIP_TYPES if t != "Retraction of Publication")  # этой метки в поиске нет
     r = json.loads(get(API + "esearch.fcgi", {
         "db": "pubmed", "retmode": "json", "retmax": MAX_FOUND, "sort": "date", "datetype": "edat", "reldate": days,
         "term": f"({where}) AND ({topic['query']}) AND hasabstract NOT ({drop})"}))["esearchresult"]
