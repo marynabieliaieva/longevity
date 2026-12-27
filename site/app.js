@@ -6,7 +6,8 @@ const DESIGN = {
   observational: ["Наблюдение", "За людьми наблюдали без вмешательства: видна связь, но не доказана причина."],
   lab: ["Животные или клетки", "Опыт на животных, клетках или тканях: у людей может быть иначе."],
 };
-const TOPICS = { longevity: "Долголетие", supplements: "Добавки", cosmetics: "Уход за кожей", devices: "Аппараты", perimenopause: "Перименопауза",
+const TOPICS = { hormones: "Гормональная терапия", perimenopause: "Симптомы перименопаузы", longevity: "Долголетие", training: "Тренировки",
+  nutrition: "Питание", prevention: "Профилактика после 40", supplements: "Добавки", cosmetics: "Уход за кожей", devices: "Аппараты",
   late_fertility: "Беременность в перименопаузу", birth: "Роды и восстановление", pregnancy: "Беременность после 35" };
 const LAST = ["late_fertility", "birth", "pregnancy"];  // личные темы: в конце списка тем и в конце ленты
 
@@ -52,7 +53,8 @@ const plural = (n, a, b, c) => {
 };
 const day = s => new Date(s + "T12:00:00");
 const long = s => day(s).toLocaleDateString("ru", { day: "numeric", month: "long", weekday: "long" });
-const short = s => day(s).toLocaleDateString("ru", { day: "numeric", month: "short" });
+const short = s => day(s).toLocaleDateString("ru", { day: "numeric", month: "short",
+  ...(s.slice(0, 4) !== todayISO().slice(0, 4) && { year: "numeric" }) });
 const todayISO = () => new Date().toLocaleDateString("sv");
 
 async function json(path) {

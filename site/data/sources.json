@@ -1,10 +1,40 @@
 {
  "topics": [
   {
+   "id": "hormones",
+   "name": "Гормональная терапия",
+   "about": "Менопаузальная гормональная терапия, она же гормонозаместительная: польза, риски для груди, сердца, сосудов и мозга, формы и сроки начала, тестостерон, местные эстрогены.",
+   "query": "(\"hormone therapy\"[ti] OR \"hormone replacement\"[tiab] OR \"menopausal hormone\"[tiab] OR \"estrogen therapy\"[tiab] OR \"oestrogen therapy\"[tiab] OR \"Estrogen Replacement Therapy\"[mh] OR ((estradiol[ti] OR estrogen*[ti] OR oestrogen*[ti] OR progesterone[ti] OR testosterone[ti]) AND (menopaus*[tiab] OR perimenopaus*[tiab] OR postmenopaus*[tiab]))) AND (menopaus*[tiab] OR perimenopaus*[tiab] OR postmenopaus*[tiab]) NOT (\"breast neoplasms/drug therapy\"[mh])"
+  },
+  {
+   "id": "perimenopause",
+   "name": "Симптомы перименопаузы",
+   "about": "Как проходит переход к менопаузе: приливы, сон, настроение, память, вес, суставы, цикл, интимное здоровье и негормональная помощь. Работы о гормональной терапии относи к теме hormones.",
+   "query": "((perimenopaus*[tiab] OR \"menopausal transition\"[tiab] OR \"menopause transition\"[tiab] OR menopaus*[ti]) AND (symptom*[tiab] OR sleep[tiab] OR insomnia[tiab] OR mood[tiab] OR depress*[tiab] OR anxiety[tiab] OR cognit*[tiab] OR \"brain fog\"[tiab] OR pain[tiab] OR weight[tiab] OR bleeding[tiab] OR sexual[tiab])) OR \"vasomotor symptoms\"[tiab] OR \"hot flashes\"[tiab] OR \"hot flushes\"[tiab] OR fezolinetant[tiab] OR elinzanetant[tiab]"
+  },
+  {
    "id": "longevity",
    "name": "Женское долголетие",
-   "about": "Что связано со здоровой и долгой жизнью женщин: старение яичников и организма, движение, сила, сон, питание, сердце, кости, мозг, профилактика.",
+   "about": "Что связано со здоровой и долгой жизнью женщин: старение организма и яичников, биологический возраст, сон, мозг, сердце, мышцы и кости. Работы о тренировках, питании и обследованиях относи к их темам.",
    "query": "((longevity[tiab] OR healthspan[tiab] OR \"healthy aging\"[tiab] OR \"healthy ageing\"[tiab] OR \"biological age\"[tiab] OR \"epigenetic clock*\"[tiab] OR \"ovarian aging\"[tiab] OR \"ovarian ageing\"[tiab] OR \"all-cause mortality\"[ti] OR \"life expectancy\"[ti] OR frailty[ti] OR sarcopenia[ti] OR \"resistance training\"[tiab] OR \"physical activity\"[ti] OR osteoporosis[ti] OR dementia[ti]) AND (women[tiab] OR female*[tiab] OR \"sex differences\"[tiab] OR \"sex-specific\"[tiab]))"
+  },
+  {
+   "id": "training",
+   "name": "Тренировки",
+   "about": "Силовые и кардиотренировки, ходьба, растяжка и равновесие у женщин: сила, мышцы, кости, сердце, вес, сон, симптомы перименопаузы.",
+   "query": "(\"resistance training\"[tiab] OR \"strength training\"[tiab] OR \"resistance exercise\"[tiab] OR \"aerobic exercise\"[tiab] OR \"exercise training\"[tiab] OR \"interval training\"[tiab] OR \"physical activity\"[ti] OR exercise[ti] OR \"daily steps\"[tiab] OR \"step count*\"[tiab] OR pilates[tiab] OR yoga[ti] OR \"muscle strength\"[ti]) AND (women[tiab] OR female*[tiab] OR menopaus*[tiab] OR perimenopaus*[tiab] OR postmenopaus*[tiab]) AND (midlife[tiab] OR \"middle-aged\"[tiab] OR \"Middle Aged\"[mh] OR menopaus*[tiab] OR perimenopaus*[tiab] OR postmenopaus*[tiab] OR \"aged 40\"[tiab] OR \"40 years\"[tiab] OR \"45 years\"[tiab] OR \"50 years\"[tiab])"
+  },
+  {
+   "id": "nutrition",
+   "name": "Питание",
+   "about": "Рацион и здоровье: белок, клетчатка, средиземноморская диета, голодание, алкоголь, вес, ультраобработанная еда.",
+   "query": "(diet[ti] OR diets[ti] OR dietary[ti] OR nutrition*[ti] OR eating[ti] OR fasting[ti] OR food*[ti] OR \"protein intake\"[tiab] OR \"Mediterranean diet\"[tiab] OR \"ultra-processed\"[tiab] OR \"ultraprocessed\"[tiab] OR fiber[ti] OR fibre[ti] OR alcohol[ti] OR coffee[ti]) AND (women[tiab] OR female*[tiab] OR menopaus*[tiab] OR perimenopaus*[tiab] OR postmenopaus*[tiab]) AND (midlife[tiab] OR \"middle-aged\"[tiab] OR \"Middle Aged\"[mh] OR menopaus*[tiab] OR perimenopaus*[tiab] OR postmenopaus*[tiab] OR \"aged 40\"[tiab] OR \"40 years\"[tiab] OR \"45 years\"[tiab] OR \"50 years\"[tiab])"
+  },
+  {
+   "id": "prevention",
+   "name": "Профилактика после 40",
+   "about": "Обследования и защита от болезней для женщин после 40: грудь, шейка матки, кишечник, кости, давление, холестерин, сахар, прививки.",
+   "query": "((screening[ti] OR mammogra*[ti] OR prevention[ti] OR preventive[ti] OR \"risk assessment\"[ti] OR vaccin*[ti] OR \"blood pressure\"[ti] OR hypertension[ti] OR cholesterol[ti] OR statin*[ti] OR prediabetes[ti] OR \"bone density\"[tiab] OR \"fracture risk\"[tiab] OR \"cardiovascular risk\"[ti]) AND (women[ti] OR women's[ti] OR female*[ti] OR breast[ti] OR cervical[ti] OR menopaus*[tiab] OR postmenopaus*[tiab] OR osteoporosis[ti]) AND (midlife[tiab] OR \"middle-aged\"[tiab] OR \"Middle Aged\"[mh] OR menopaus*[tiab] OR perimenopaus*[tiab] OR postmenopaus*[tiab] OR \"aged 40\"[tiab] OR \"40 years\"[tiab] OR \"45 years\"[tiab] OR \"50 years\"[tiab]))"
   },
   {
    "id": "supplements",
@@ -23,12 +53,6 @@
    "name": "Аппаратные процедуры",
    "about": "Аппаратное и инъекционное омоложение: лазеры, радиоволны, сфокусированный ультразвук, микроиглы, свет, ботулотоксин, филлеры. Эффект и осложнения.",
    "query": "((laser*[tiab] OR radiofrequency[tiab] OR microneedl*[tiab] OR \"focused ultrasound\"[tiab] OR \"microfocused ultrasound\"[tiab] OR \"intense pulsed light\"[tiab] OR photobiomodulation[tiab] OR electroporation[tiab] OR \"light-emitting diode\"[tiab] OR \"energy-based device*\"[tiab] OR botulinum[tiab] OR filler*[tiab] OR \"platelet-rich plasma\"[tiab] OR polynucleotide*[tiab]) AND (\"Skin Aging\"[mh] OR rejuvenation[tiab] OR wrinkle*[tiab] OR laxity[tiab] OR tightening[tiab] OR aesthetic*[tiab] OR photoaging[tiab] OR photoaged[tiab] OR \"facial aging\"[tiab] OR \"glabellar lines\"[tiab] OR scar*[ti] OR melasma[tiab]))"
-  },
-  {
-   "id": "perimenopause",
-   "name": "Перименопауза",
-   "about": "Переход к менопаузе: симптомы, гормональная и негормональная терапия, сон, мозг, кости, сердце, обмен веществ.",
-   "query": "(perimenopaus*[tiab] OR \"menopausal transition\"[tiab] OR \"menopause transition\"[tiab] OR menopaus*[ti] OR \"vasomotor symptoms\"[tiab] OR \"hot flashes\"[tiab] OR \"hot flushes\"[tiab] OR \"menopausal hormone therapy\"[tiab] OR \"hormone replacement therapy\"[ti] OR fezolinetant[tiab] OR elinzanetant[tiab])"
   },
   {
    "id": "late_fertility",
@@ -180,7 +204,9 @@
     "pregnancy",
     "birth",
     "late_fertility",
-    "perimenopause"
+    "perimenopause",
+    "hormones",
+    "prevention"
    ]
   },
   {
@@ -196,7 +222,9 @@
     "pregnancy",
     "birth",
     "late_fertility",
-    "perimenopause"
+    "perimenopause",
+    "hormones",
+    "prevention"
    ]
   },
   {
@@ -212,7 +240,9 @@
     "pregnancy",
     "birth",
     "late_fertility",
-    "perimenopause"
+    "perimenopause",
+    "hormones",
+    "prevention"
    ]
   },
   {
@@ -278,7 +308,11 @@
     "perimenopause",
     "longevity",
     "supplements",
-    "late_fertility"
+    "late_fertility",
+    "hormones",
+    "training",
+    "nutrition",
+    "prevention"
    ]
   },
   {
@@ -294,7 +328,11 @@
     "perimenopause",
     "longevity",
     "supplements",
-    "late_fertility"
+    "late_fertility",
+    "hormones",
+    "training",
+    "nutrition",
+    "prevention"
    ]
   },
   {
@@ -310,7 +348,11 @@
     "perimenopause",
     "longevity",
     "supplements",
-    "late_fertility"
+    "late_fertility",
+    "hormones",
+    "training",
+    "nutrition",
+    "prevention"
    ]
   },
   {
@@ -329,7 +371,11 @@
     "longevity",
     "supplements",
     "pregnancy",
-    "birth"
+    "birth",
+    "hormones",
+    "training",
+    "nutrition",
+    "prevention"
    ]
   },
   {
@@ -345,7 +391,71 @@
     "perimenopause",
     "longevity",
     "supplements",
-    "pregnancy"
+    "pregnancy",
+    "training",
+    "nutrition",
+    "prevention"
+   ]
+  },
+  {
+   "id": "bjsm",
+   "name": "British Journal of Sports Medicine",
+   "home": "https://bjsm.bmj.com/",
+   "about": "Ведущий журнал о тренировках и здоровье, издаёт группа BMJ.",
+   "group": "Менопауза, старение, питание",
+   "ta": [
+    "Br J Sports Med"
+   ],
+   "topics": [
+    "training",
+    "longevity",
+    "perimenopause",
+    "birth"
+   ]
+  },
+  {
+   "id": "msse",
+   "name": "Medicine & Science in Sports & Exercise",
+   "home": "https://journals.lww.com/acsm-msse",
+   "about": "Журнал Американской коллегии спортивной медицины.",
+   "group": "Менопауза, старение, питание",
+   "ta": [
+    "Med Sci Sports Exerc"
+   ],
+   "topics": [
+    "training"
+   ]
+  },
+  {
+   "id": "jbmr",
+   "name": "Journal of Bone and Mineral Research",
+   "home": "https://academic.oup.com/jbmr",
+   "about": "Журнал Американского общества исследований костей.",
+   "group": "Менопауза, старение, питание",
+   "ta": [
+    "J Bone Miner Res"
+   ],
+   "topics": [
+    "training",
+    "prevention",
+    "hormones",
+    "longevity",
+    "supplements"
+   ]
+  },
+  {
+   "id": "diabcare",
+   "name": "Diabetes Care",
+   "home": "https://diabetesjournals.org/care",
+   "about": "Журнал Американской диабетической ассоциации, печатает её рекомендации.",
+   "group": "Менопауза, старение, питание",
+   "ta": [
+    "Diabetes Care"
+   ],
+   "topics": [
+    "nutrition",
+    "training",
+    "prevention"
    ]
   },
   {
@@ -441,6 +551,34 @@
     "Aesthet Surg J"
    ],
    "topics": [
+    "devices"
+   ]
+  },
+  {
+   "id": "jid",
+   "name": "Journal of Investigative Dermatology",
+   "home": "https://www.jidonline.org/",
+   "about": "Журнал о биологии кожи.",
+   "group": "Кожа и аппаратные процедуры",
+   "ta": [
+    "J Invest Dermatol"
+   ],
+   "topics": [
+    "cosmetics",
+    "devices"
+   ]
+  },
+  {
+   "id": "ajcd",
+   "name": "American Journal of Clinical Dermatology",
+   "home": "https://link.springer.com/journal/40257",
+   "about": "Обзоры и испытания о лечении и уходе за кожей.",
+   "group": "Кожа и аппаратные процедуры",
+   "ta": [
+    "Am J Clin Dermatol"
+   ],
+   "topics": [
+    "cosmetics",
     "devices"
    ]
   }

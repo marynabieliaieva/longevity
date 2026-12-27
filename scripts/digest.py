@@ -30,9 +30,10 @@ UA = "longevity-digest/1.0 (+https://github.com/marynabieliaieva/longevity)"
 API = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 
 WINDOW_DAYS = 14       # за сколько дней смотрим поступления в PubMed
-FIRST_DAYS = 60        # то же при самом первом запуске, чтобы лента не была пустой
-MAX_ITEMS = 8          # карточек в день
+FIRST_DAYS = 365       # новая тема начинается с лучшего за год
+MAX_ITEMS = 10         # карточек в день
 PER_TOPIC = 2          # не больше стольких карточек на одну тему в день
+PER_NEW = 3            # карточек в новую тему при первом запуске, сверх дневных
 MAX_FOUND = 60         # статей на тему показываем отборщику
 MAX_TEXT = 110_000     # символов полного текста на одну публикацию
 DESIGNS = ("guideline", "review", "rct", "trial", "observational", "lab")
@@ -148,12 +149,12 @@ def journal_map(sources: list[dict]) -> dict[str, dict]:
     return {norm(ta): s for s in sources for ta in s["ta"]}
 
 
-def search(topic: dict, sources: list[dict], days: int) -> list[str]:
+def search(topic: dict, sources: list[dict], days: int, sort: str = "date") -> list[str]:
     own = [s for s in sources if topic["id"] in s.get("topics", [topic["id"]])]
     where = " OR ".join(f'"{ta}"[ta]' for s in own for ta in s["ta"])
     drop = " OR ".join(f'"{t}"[pt]' for t in SKIP_TYPES if t != "Retraction of Publication")  # этой метки в поиске нет
     r = json.loads(get(API + "esearch.fcgi", {
-        "db": "pubmed", "retmode": "json", "retmax": MAX_FOUND, "sort": "date", "datetype": "edat", "reldate": days,
+        "db": "pubmed", "retmode": "json", "retmax": MAX_FOUND, "sort": sort, "datetype": "edat", "reldate": days,
         "term": f"({where}) AND ({topic['query']}) AND hasabstract NOT ({drop})"}))["esearchresult"]
     if "ERROR" in r or "idlist" not in r:
         raise ValueError(str(r.get("ERROR") or "PubMed не вернул список")[:200])
@@ -168,7 +169,7 @@ def collect(cfg: dict, seen: dict) -> tuple[list[dict], dict]:
     for topic in cfg["topics"]:
         first = topic["id"] not in seen["topics"]
         try:
-            ids = search(topic, cfg["active"], FIRST_DAYS if first else WINDOW_DAYS)
+            ids = search(topic, cfg["active"], *((FIRST_DAYS, "relevance") if first else (WINDOW_DAYS,)))
             health[topic["id"]] = {"ok": True, "found": len(ids)}
         except Exception as e:  # одна сломанная тема не должна ронять весь день
             health[topic["id"]] = {"ok": False, "error": str(e)[:200]}
@@ -258,10 +259,11 @@ def pick(cands: list[dict], topics: list[dict], model: str) -> list[dict]:
 {about}
 
 Как выбирать:
+- Предпочитай работы, где участвовали женщины примерно 35–60 лет или вывод к ним применим.
 - Сначала то, что может изменить решение женщины или её врача: клинические рекомендации, систематические обзоры,
   крупные рандомизированные испытания, большие когорты. Опыты на животных и клетках — только если они действительно
   важны и ничего сильнее по теме нет.
-- Охвати как можно больше тем. На одну тему — не больше трёх статей.
+- Охвати как можно больше тем. На одну тему — не больше трёх статей, если тем несколько.
 - Не бери: мнения, обзоры без описанного метода поиска, протоколы без результатов, описания отдельных случаев,
   работы только о мужчинах или детях, узкие лабораторные вопросы, работы не по темам списка.
 - Добавки, косметика и аппараты: предпочитай сравнение с плацебо или контролем. Маленькая работа без контроля не нужна.
@@ -272,7 +274,7 @@ is_research = false, если сомневаешься, что в работе �
     res, used, per = [], set(), {}
     for p in out["picks"]:
         n = p["n"]
-        if not p["is_research"] or n in used or not 0 <= n < len(cands) or per.get(p["category"], 0) >= PER_TOPIC + 1:
+        if not p["is_research"] or n in used or not 0 <= n < len(cands) or len(topics) > 1 and per.get(p["category"], 0) >= PER_TOPIC + 1:
             continue
         used.add(n)
         per[p["category"]] = per.get(p["category"], 0) + 1
@@ -460,24 +462,38 @@ def main() -> int:
 
     model = os.environ.get("DIGEST_MODEL") or "sonnet"
     done: list[dict] = []
+    tried: set[str] = set()
     errors = 0
-    picked = pick(cands, cfg["topics"], model)
-    for it in picked:
-        if len(done) >= MAX_ITEMS:
-            break
-        if sum(d["category"] == it["category"] for d in done) >= PER_TOPIC:
-            continue
-        print(f"Читаю: {it['title'][:100]}")
-        try:
-            card = summarize(it, model)
-        except RuntimeError as e:
-            errors += 1
-            print(f"::warning::{it['title'][:80]}: {e}")
-            continue  # не помечаем: попробуем завтра
-        seen["items"][it["id"]] = today.isoformat()
-        if card:
-            done.append(card)
-    if picked and errors == len(picked):
+
+    def take(picked: list[dict], total: int, per_topic: int) -> None:
+        nonlocal errors
+        got: list[str] = []
+        for it in picked:
+            if len(got) >= total:
+                break
+            if it["id"] in tried or got.count(it["category"]) >= per_topic:
+                continue
+            tried.add(it["id"])
+            print(f"Читаю: {it['title'][:100]}")
+            try:
+                card = summarize(it, model)
+            except RuntimeError as e:
+                errors += 1
+                print(f"::warning::{it['title'][:80]}: {e}")
+                continue  # не помечаем: попробуем завтра
+            seen["items"][it["id"]] = today.isoformat()
+            if card:
+                done.append(card)
+                got.append(it["category"])
+
+    new = [t for t in cfg["topics"] if t["id"] not in seen["topics"] and health[t["id"]]["ok"]]
+    for t in new:  # новую тему наполняем отдельно, чтобы её не вытеснили остальные
+        print(f"Новая тема: {t['name']}")
+        take(pick([c for c in cands if t["id"] in c["topics"] and c["id"] not in tried], [t], model), PER_NEW, PER_NEW)
+    old = {t["id"] for t in cfg["topics"]} - {t["id"] for t in new}
+    rest = [c for c in cands if old & set(c["topics"]) and c["id"] not in tried]
+    take(pick(rest, [t for t in cfg["topics"] if t["id"] in old], model), MAX_ITEMS, PER_TOPIC)
+    if tried and errors == len(tried):
         print("::error::Модель не ответила ни по одной публикации")
         return 1
     horizon = (today - timedelta(days=400)).isoformat()

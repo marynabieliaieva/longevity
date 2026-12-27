@@ -148,7 +148,7 @@
    "date": "2026-12-16",
    "source": "jama",
    "source_name": "JAMA Cardiology",
-   "category": "longevity",
+   "category": "training",
    "basis": "full",
    "authors": [
     "Marcia L Stefanick",
@@ -231,7 +231,7 @@
    "date": "2026-11-30",
    "source": "lancet",
    "source_name": "Lancet",
-   "category": "longevity",
+   "category": "prevention",
    "basis": "abstract",
    "authors": [
     "Mattie Salim",
@@ -472,7 +472,7 @@
    "date": "2026-11-24",
    "source": "menopause",
    "source_name": "Menopause",
-   "category": "perimenopause",
+   "category": "hormones",
    "basis": "abstract",
    "authors": [
     "Jill Liss",
