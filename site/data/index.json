@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-27T16:18:53+00:00",
+ "updated": "2026-12-27T16:24:52+00:00",
  "days": [
   {
    "day": "2026-12-27",
-   "count": 32
+   "count": 43
   }
  ],
  "health": {
   "hormones": {
    "ok": true,
-   "found": 60
+   "found": 9
   },
   "perimenopause": {
    "ok": true,
-   "found": 60
+   "found": 10
   },
   "longevity": {
    "ok": true,
-   "found": 60
+   "found": 3
   },
   "training": {
    "ok": true,
-   "found": 60
+   "found": 1
   },
   "nutrition": {
    "ok": true,
-   "found": 60
+   "found": 1
   },
   "prevention": {
    "ok": true,
-   "found": 60
+   "found": 3
   },
   "supplements": {
    "ok": true,
@@ -37,7 +37,7 @@
   },
   "cosmetics": {
    "ok": true,
-   "found": 54
+   "found": 0
   },
   "devices": {
    "ok": true,
