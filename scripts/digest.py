@@ -40,9 +40,10 @@ SKIP_TYPES = ("Editorial", "Letter", "Comment", "News", "Retracted Publication",
               "Published Erratum", "Expression of Concern", "Case Reports", "Clinical Trial Protocol", "Biography",
               "Interview", "Preprint")
 OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
-MODEL = "anthropic/claude-haiku-5.5"
+MODEL = "@preset/digest"  # сама модель выбирается на https://openrouter.ai/settings/presets
 MAX_TOKENS = 16_000    # потолок одного ответа вместе с размышлениями
 COSTS: list[float] = []  # цена каждого запроса в долларах
+USED: set[str] = set()   # какие модели ответили на самом деле
 
 
 # ---------- сеть ----------
@@ -267,6 +268,7 @@ def ask(prompt: str, schema: dict, model: str) -> dict:
             with urllib.request.urlopen(req, timeout=600) as r:
                 res = json.loads(r.read())
             COSTS.append(float((res.get("usage") or {}).get("cost") or 0))
+            USED.add(str(res.get("model") or model))
             if res.get("error"):
                 raise ValueError(str(res["error"]))
             choice = res["choices"][0]
@@ -539,7 +541,7 @@ def main() -> int:
         write_day(today.isoformat(), done)
     rebuild_index(health)
     save(STATE, seen)
-    print(f"Готово: {len(done)} карточек. Модель {model}, потрачено ${sum(COSTS):.2f}")
+    print(f"Готово: {len(done)} карточек. Модель: {', '.join(sorted(USED)) or model}, потрачено ${sum(COSTS):.2f}")
     return 0
 
 
