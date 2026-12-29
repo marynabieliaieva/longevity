@@ -2,16 +2,16 @@
 
 Шаги: найти в PubMed новые статьи журналов из белого списка -> отобрать -> прочитать -> пересказать по-русски
 -> проверить числа по тексту источника -> записать JSON для сайта.
-Только стандартная библиотека Python. Модель вызывается через `claude -p` без инструментов.
+Только стандартная библиотека Python. Модель вызывается через OpenRouter без инструментов.
 """
 from __future__ import annotations
 
 import argparse
 import html
+import http.client
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 import urllib.error
@@ -39,6 +39,10 @@ DESIGNS = ("guideline", "review", "rct", "trial", "observational", "lab")
 SKIP_TYPES = ("Editorial", "Letter", "Comment", "News", "Retracted Publication", "Retraction of Publication",
               "Published Erratum", "Expression of Concern", "Case Reports", "Clinical Trial Protocol", "Biography",
               "Interview", "Preprint")
+OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
+MODEL = "anthropic/claude-haiku-5.5"
+MAX_TOKENS = 16_000    # потолок одного ответа вместе с размышлениями
+COSTS: list[float] = []  # цена каждого запроса в долларах
 
 
 # ---------- сеть ----------
@@ -224,19 +228,56 @@ SUMMARY_SCHEMA = {
             "properties": {"term": {"type": "string"}, "meaning": {"type": "string"}}}}}}
 
 
+def portable(schema):
+    """Схема, которую принимают все поставщики: без ограничений длины списков и с запретом лишних полей."""
+    if isinstance(schema, list):
+        return [portable(x) for x in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {k: portable(v) for k, v in schema.items() if k not in ("minItems", "maxItems")}
+    if out.get("type") == "object":
+        out["additionalProperties"] = False
+    return out
+
+
+def check(out, schema: dict) -> dict:
+    """Проверяет поля ответа и обрезает слишком длинные списки."""
+    if not isinstance(out, dict) or set(schema["required"]) - out.keys():
+        raise ValueError("в ответе нет нужных полей")
+    for k, p in schema["properties"].items():
+        if p["type"] == "array" and k in out:
+            if len(out[k]) < p.get("minItems", 0):
+                raise ValueError(f"пустой список {k}")
+            out[k] = out[k][:p.get("maxItems")]
+    return out
+
+
 def ask(prompt: str, schema: dict, model: str) -> dict:
-    cmd = ["claude", "-p", "--model", model, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
-           "--no-session-persistence", "--output-format", "json", "--system-prompt", SYSTEM,
-           "--json-schema", json.dumps(schema)]
+    body = json.dumps({
+        "model": model, "max_tokens": MAX_TOKENS,
+        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
+        "response_format": {"type": "json_schema",
+                            "json_schema": {"name": "answer", "strict": True, "schema": portable(schema)}},
+        "provider": {"require_parameters": True}}).encode()
+    headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}", "Content-Type": "application/json"}
     err = ""
     for n in range(3):
         try:
-            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600)
-            res = json.loads(r.stdout)
-            if not res.get("is_error") and isinstance(res.get("structured_output"), dict):
-                return res["structured_output"]
-            err = str(res.get("result") or r.stderr)[:300]
-        except (json.JSONDecodeError, subprocess.TimeoutExpired) as e:
+            req = urllib.request.Request(OPENROUTER, data=body, headers=headers)
+            with urllib.request.urlopen(req, timeout=600) as r:
+                res = json.loads(r.read())
+            COSTS.append(float((res.get("usage") or {}).get("cost") or 0))
+            if res.get("error"):
+                raise ValueError(str(res["error"]))
+            choice = res["choices"][0]
+            if choice.get("finish_reason") != "stop":
+                raise ValueError(f"ответ оборван: {choice.get('finish_reason')}")
+            return check(json.loads(choice["message"]["content"]), schema)
+        except urllib.error.HTTPError as e:
+            err = f"{e.code} {e.read(500).decode('utf-8', 'replace')}"[:300]
+            if e.code in (400, 401, 402, 403, 404):  # ключ, деньги или имя модели: повтор не поможет
+                break
+        except (OSError, http.client.HTTPException, ValueError, KeyError, IndexError, TypeError) as e:
             err = str(e)[:300]
         time.sleep(20 * (n + 1))
     raise RuntimeError(f"модель не ответила: {err}")
@@ -453,11 +494,11 @@ def main() -> int:
     if health and not any(h["ok"] for h in health.values()):
         print("::error::PubMed не ответил ни по одной теме")
         return 1
-    if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")):
-        print("::error::Нет секрета CLAUDE_CODE_OAUTH_TOKEN или ANTHROPIC_API_KEY. Как добавить — в README.")
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        print("::error::Нет секрета OPENROUTER_API_KEY. Как добавить — в README.")
         return 1
 
-    model = os.environ.get("DIGEST_MODEL") or "sonnet"
+    model = os.environ.get("DIGEST_MODEL") or MODEL
     started = time.monotonic()
     done: list[dict] = []
     tried = errors = 0
@@ -498,7 +539,7 @@ def main() -> int:
         write_day(today.isoformat(), done)
     rebuild_index(health)
     save(STATE, seen)
-    print(f"Готово: {len(done)} карточек")
+    print(f"Готово: {len(done)} карточек. Модель {model}, потрачено ${sum(COSTS):.2f}")
     return 0
 
 

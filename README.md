@@ -7,9 +7,7 @@
 ## Что включить один раз
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-2. **Settings → Secrets and variables → Actions → New repository secret.** Нужен один из двух секретов:
-   - `CLAUDE_CODE_OAUTH_TOKEN` — работает от подписки Claude. Получить: выполнить на компьютере `claude setup-token`. Действует год. Подойдёт тот же, что в `ai-digest`.
-   - `ANTHROPIC_API_KEY` — ключ из консоли Anthropic, оплата по расходу. Если заданы оба, используется этот.
+2. **Settings → Secrets and variables → Actions → New repository secret.** Имя `OPENROUTER_API_KEY`, значение — обычный ключ со страницы https://openrouter.ai/settings/keys. Баланс пополняется на https://openrouter.ai/settings/credits. Поставьте ключу лимит расхода.
 3. **Actions → Longevity-дайджест → Run workflow** — первый запуск вручную. Он берёт лучшее за год. Дальше выпуск выходит сам около 6:52 по Праге (летом 7:52).
 
 ## Как отбираются публикации
@@ -27,7 +25,7 @@
 
 - Добавить журнал: новая запись в `active`, в `ta` — сокращение журнала из каталога PubMed, в `topics` — темы (без поля — все).
 - Изменить тему: запрос PubMed в `topics`. Новая тема при первом запуске сама наполняется лучшими работами за год; название для кнопки добавьте в `TOPICS` в `site/app.js`.
-- Сменить модель: переменная репозитория `DIGEST_MODEL` (по умолчанию `sonnet`).
+- Сменить модель: переменная репозитория `DIGEST_MODEL`, полное имя с сайта OpenRouter (по умолчанию `anthropic/claude-haiku-5.5`). Модель должна поддерживать structured outputs. Сколько потрачено, написано в последней строке журнала запуска.
 - Проверить поиск без модели: `python scripts/digest.py --dry-run`.
 - Тесты: `python -m unittest discover -s tests`.
 
