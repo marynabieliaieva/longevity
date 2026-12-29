@@ -142,7 +142,7 @@ def fake_model(req, timeout):
     """Вместо OpenRouter: проверяет запрос и отвечает заготовкой."""
     assert req.full_url == d.OPENROUTER and req.get_header("Authorization") == "Bearer x"
     q = json.loads(req.data)
-    assert q["model"] == "@preset/digest"
+    assert q["model"] == "@preset/default"
     assert "tools" not in q, "у модели не должно быть инструментов"
     if "picks" in q["response_format"]["json_schema"]["schema"]["properties"]:
         o = {"picks": [{"n": n, "category": "birth", "is_research": True} for n in (0, 0, 99, 1, 2, 3)] + [{"n": 3, "category": "supplements", "is_research": False}]}
