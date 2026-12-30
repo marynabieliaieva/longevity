@@ -55,6 +55,42 @@
    "query": "((laser*[tiab] OR radiofrequency[tiab] OR microneedl*[tiab] OR \"focused ultrasound\"[tiab] OR \"microfocused ultrasound\"[tiab] OR \"intense pulsed light\"[tiab] OR photobiomodulation[tiab] OR electroporation[tiab] OR \"light-emitting diode\"[tiab] OR \"energy-based device*\"[tiab] OR botulinum[tiab] OR filler*[tiab] OR \"platelet-rich plasma\"[tiab] OR polynucleotide*[tiab]) AND (\"Skin Aging\"[mh] OR rejuvenation[tiab] OR wrinkle*[tiab] OR laxity[tiab] OR tightening[tiab] OR aesthetic*[tiab] OR photoaging[tiab] OR photoaged[tiab] OR \"facial aging\"[tiab] OR \"glabellar lines\"[tiab] OR scar*[ti] OR melasma[tiab]))"
   },
   {
+   "id": "diabetes2",
+   "name": "Диабет 2 типа",
+   "about": "Диабет 2 типа и преддиабет у взрослых: лекарства, вес, питание, ремиссия, контроль сахара, осложнения. Поражение нервов при диабете относи к neuropathy, почек — к kidney.",
+   "query": "((\"type 2 diabetes\"[ti] OR \"type 2 diabetic\"[ti] OR T2D[ti] OR T2DM[ti] OR prediabetes[ti] OR \"Diabetes Mellitus, Type 2\"[ti]) OR (\"Diabetes Mellitus, Type 2\"[majr]))"
+  },
+  {
+   "id": "neuropathy",
+   "name": "Полинейропатия",
+   "about": "Поражение периферических нервов у взрослых: диабетическая, воспалительная, после химиотерапии, наследственная и неясной причины. Диагностика, боль, лечение, профилактика.",
+   "query": "(polyneuropathy[ti] OR polyneuropathies[ti] OR \"peripheral neuropathy\"[ti] OR \"peripheral neuropathies\"[ti] OR \"diabetic neuropathy\"[ti] OR \"diabetic neuropathies\"[ti] OR \"small fiber neuropathy\"[ti] OR \"small fibre neuropathy\"[ti] OR \"neuropathic pain\"[ti] OR polyradiculoneuropathy[ti] OR \"diabetic peripheral neuropathy\"[tiab] OR \"diabetic polyneuropathy\"[tiab] OR \"chronic inflammatory demyelinating\"[tiab] OR \"chemotherapy-induced peripheral neuropathy\"[tiab] OR \"transthyretin amyloid polyneuropathy\"[tiab])"
+  },
+  {
+   "id": "osteoporosis",
+   "name": "Остеопороз",
+   "about": "Остеопороз и хрупкие кости: переломы, плотность костей, лекарства и порядок их приёма, нагрузки, падения. Сюда же работы об остеопорозе у женщин после менопаузы.",
+   "query": "(osteoporosis[ti] OR osteoporotic[ti] OR osteopenia[ti] OR \"fragility fracture\"[ti] OR \"fragility fractures\"[ti] OR \"hip fracture\"[ti] OR \"hip fractures\"[ti] OR \"vertebral fracture\"[ti] OR \"vertebral fractures\"[ti] OR \"fracture risk\"[ti] OR \"bone mineral density\"[ti] OR denosumab[ti] OR romosozumab[ti] OR zoledronate[ti] OR \"zoledronic acid\"[ti] OR teriparatide[ti] OR abaloparatide[ti]) NOT (neoplasms[mh])"
+  },
+  {
+   "id": "afib",
+   "name": "Фибрилляция предсердий",
+   "about": "Фибрилляция (мерцательная аритмия) и трепетание предсердий: выявление, профилактика инсульта, препараты против свёртывания, абляция, контроль ритма, образ жизни.",
+   "query": "(\"atrial fibrillation\"[ti] OR \"atrial flutter\"[ti] OR \"AF ablation\"[ti] OR \"left atrial appendage\"[ti])"
+  },
+  {
+   "id": "kidney",
+   "name": "Почечная недостаточность",
+   "about": "Хроническая болезнь почек и почечная недостаточность: замедление болезни, лекарства, давление, питание, диализ, пересадка, осложнения.",
+   "query": "(\"chronic kidney disease\"[ti] OR CKD[ti] OR \"kidney failure\"[ti] OR \"renal failure\"[ti] OR \"renal insufficiency\"[ti] OR \"diabetic kidney disease\"[ti] OR \"diabetic nephropathy\"[ti] OR \"end-stage kidney disease\"[ti] OR \"end-stage renal disease\"[ti] OR dialysis[ti] OR hemodialysis[ti] OR haemodialysis[ti] OR \"kidney function\"[ti] OR albuminuria[ti])"
+  },
+  {
+   "id": "heart_failure",
+   "name": "Сердечная недостаточность",
+   "about": "Сердечная недостаточность со сниженной и сохранённой фракцией выброса: лекарства, устройства, нагрузки, госпитализации, образ жизни.",
+   "query": "(\"heart failure\"[ti] OR HFpEF[ti] OR HFrEF[ti] OR \"cardiac amyloidosis\"[ti] OR \"reduced ejection fraction\"[ti] OR \"preserved ejection fraction\"[ti])"
+  },
+  {
    "id": "late_fertility",
    "name": "Беременность в перименопаузу",
    "about": "Зачатие и беременность в 40–50 лет и при снижении запаса яйцеклеток: собственные и донорские яйцеклетки, экстракорпоральное оплодотворение, подготовка эндометрия, исходы.",
@@ -312,7 +348,8 @@
     "hormones",
     "training",
     "nutrition",
-    "prevention"
+    "prevention",
+    "osteoporosis"
    ]
   },
   {
@@ -332,7 +369,8 @@
     "hormones",
     "training",
     "nutrition",
-    "prevention"
+    "prevention",
+    "osteoporosis"
    ]
   },
   {
@@ -352,7 +390,9 @@
     "hormones",
     "training",
     "nutrition",
-    "prevention"
+    "prevention",
+    "diabetes2",
+    "osteoporosis"
    ]
   },
   {
@@ -375,7 +415,11 @@
     "hormones",
     "training",
     "nutrition",
-    "prevention"
+    "prevention",
+    "diabetes2",
+    "afib",
+    "kidney",
+    "heart_failure"
    ]
   },
   {
@@ -394,7 +438,9 @@
     "pregnancy",
     "training",
     "nutrition",
-    "prevention"
+    "prevention",
+    "diabetes2",
+    "kidney"
    ]
   },
   {
@@ -410,7 +456,10 @@
     "training",
     "longevity",
     "perimenopause",
-    "birth"
+    "birth",
+    "diabetes2",
+    "osteoporosis",
+    "heart_failure"
    ]
   },
   {
@@ -440,7 +489,8 @@
     "prevention",
     "hormones",
     "longevity",
-    "supplements"
+    "supplements",
+    "osteoporosis"
    ]
   },
   {
@@ -455,7 +505,103 @@
    "topics": [
     "nutrition",
     "training",
-    "prevention"
+    "prevention",
+    "diabetes2",
+    "neuropathy",
+    "kidney"
+   ]
+  },
+  {
+   "id": "diabetologia",
+   "name": "Diabetologia",
+   "home": "https://link.springer.com/journal/125",
+   "about": "Журнал Европейской ассоциации по изучению диабета.",
+   "group": "Диабет, сердце, почки, нервы, кости",
+   "ta": [
+    "Diabetologia"
+   ],
+   "topics": [
+    "diabetes2",
+    "neuropathy",
+    "kidney"
+   ]
+  },
+  {
+   "id": "hf",
+   "name": "Журналы о сердечной недостаточности",
+   "home": "https://onlinelibrary.wiley.com/journal/18790844",
+   "about": "European Journal of Heart Failure, JACC: Heart Failure и Circulation: Heart Failure, журналы обществ кардиологов.",
+   "group": "Диабет, сердце, почки, нервы, кости",
+   "ta": [
+    "Eur J Heart Fail",
+    "JACC Heart Fail",
+    "Circ Heart Fail"
+   ],
+   "topics": [
+    "heart_failure",
+    "kidney"
+   ]
+  },
+  {
+   "id": "rhythm",
+   "name": "Журналы о ритме сердца",
+   "home": "https://academic.oup.com/europace",
+   "about": "Europace, Heart Rhythm, JACC: Clinical Electrophysiology и Circulation: Arrhythmia and Electrophysiology.",
+   "group": "Диабет, сердце, почки, нервы, кости",
+   "ta": [
+    "Europace",
+    "Heart Rhythm",
+    "JACC Clin Electrophysiol",
+    "Circ Arrhythm Electrophysiol"
+   ],
+   "topics": [
+    "afib"
+   ]
+  },
+  {
+   "id": "nephro",
+   "name": "Ведущие журналы о почках",
+   "home": "https://journals.lww.com/jasn",
+   "about": "Журналы Американского и Международного обществ нефрологов и Национального почечного фонда США.",
+   "group": "Диабет, сердце, почки, нервы, кости",
+   "ta": [
+    "J Am Soc Nephrol",
+    "Clin J Am Soc Nephrol",
+    "Kidney Int",
+    "Am J Kidney Dis"
+   ],
+   "topics": [
+    "kidney"
+   ]
+  },
+  {
+   "id": "neuro",
+   "name": "Ведущие журналы о нервах",
+   "home": "https://www.neurology.org/",
+   "about": "Neurology, Brain, Annals of Neurology, JNNP и журнал Общества периферических нервов.",
+   "group": "Диабет, сердце, почки, нервы, кости",
+   "ta": [
+    "Neurology",
+    "Brain",
+    "Ann Neurol",
+    "J Neurol Neurosurg Psychiatry",
+    "J Peripher Nerv Syst"
+   ],
+   "topics": [
+    "neuropathy"
+   ]
+  },
+  {
+   "id": "osteoint",
+   "name": "Osteoporosis International",
+   "home": "https://link.springer.com/journal/198",
+   "about": "Журнал Международного фонда остеопороза.",
+   "group": "Диабет, сердце, почки, нервы, кости",
+   "ta": [
+    "Osteoporos Int"
+   ],
+   "topics": [
+    "osteoporosis"
    ]
   },
   {

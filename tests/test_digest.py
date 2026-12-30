@@ -184,6 +184,55 @@ class WholeRun(unittest.TestCase):
             self.assertTrue(json.loads((data / "index.json").read_text())["health"]["birth"]["ok"])
 
 
+class Memory(unittest.TestCase):
+    long = "A randomised trial of something with a long title"
+
+    def test_known_title_is_not_read_again(self):
+        c = lambda i, t: {"id": i, "title": t}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(d, "DATA", Path(tmp)):
+            d.save(Path(tmp) / "days" / "2026-12-01.json", {"day": "x", "items": [c("a", self.long), c("b", "Heart failure")]})
+            seen = {"items": {}}
+            got = d.drop_known([c("1", self.long.upper() + "."), c("2", "Heart failure"), c("3", self.long + " two"),
+                                c("4", self.long + " two")], seen, "2026-12-30")
+        self.assertEqual(([i["id"] for i in got], set(seen["items"])), (["2", "3"], {"1", "4"}))
+
+    def test_crash_keeps_what_was_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            cands = [{"id": str(n), "title": f"{self.long} {n}", "topics": ["birth"]} for n in (1, 2)]
+            d.save(t / "sources.json", CFG)
+            with mock.patch.multiple(d, DATA=t, STATE=t / "seen.json", collect=lambda *a: (cands, {"birth": {"ok": True}}),
+                                     pick=lambda part, *a: part, summarize=mock.Mock(side_effect=[cands[0], KeyboardInterrupt])), \
+                    mock.patch.dict(os.environ, {"OPENROUTER_API_KEY": "x"}), mock.patch.object(sys, "argv", ["digest"]), \
+                    redirect_stdout(StringIO()), self.assertRaises(KeyboardInterrupt):
+                d.main()
+            seen = json.loads((t / "seen.json").read_text("utf-8"))["items"]
+            day = json.loads(next((t / "days").glob("*.json")).read_text("utf-8"))["items"]
+        self.assertEqual(([i["id"] for i in day], "1" in seen, "2" in seen), (["1"], True, False))
+
+
+class NewTopic(unittest.TestCase):
+    def test_unread_year_of_a_new_topic_comes_back_tomorrow(self):
+        cands = [{"id": f"pm{n}", "title": "T", "topics": [t]} for n, t in enumerate(("birth", "supplements"))]
+        health = {t: {"ok": True, "found": 1} for t in ("birth", "supplements")}
+
+        def summarize(it, model):
+            if it["id"] == "pm1":
+                raise RuntimeError("limit")
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            d.save(t / "sources.json", CFG)
+            with mock.patch.multiple(d, DATA=t, STATE=t / "seen.json", collect=lambda *a: (cands, health),
+                                     pick=lambda part, *a: part, summarize=summarize), \
+                    mock.patch.dict(os.environ, {"OPENROUTER_API_KEY": "x"}), mock.patch.object(sys, "argv", ["digest"]), \
+                    redirect_stdout(StringIO()):
+                self.assertEqual(d.main(), 0)
+            self.assertEqual(set(json.loads((t / "seen.json").read_text("utf-8"))["topics"]), {"birth"})
+
+    def test_diseases_are_real_topics(self):
+        self.assertLessEqual(set(d.DISEASES), {t["id"] for t in Shipped.src["topics"]})
+
+
 class Shipped(unittest.TestCase):
     src = json.loads((d.DATA / "sources.json").read_text("utf-8"))
 

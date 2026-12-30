@@ -8,6 +8,8 @@ const DESIGN = {
 };
 const TOPICS = { hormones: "Гормональная терапия", perimenopause: "Симптомы перименопаузы", longevity: "Долголетие", training: "Тренировки",
   nutrition: "Питание", prevention: "Профилактика после 40", supplements: "Добавки", cosmetics: "Уход за кожей", devices: "Аппараты",
+  diabetes2: "Диабет 2 типа", neuropathy: "Полинейропатия", osteoporosis: "Остеопороз", afib: "Фибрилляция предсердий",
+  kidney: "Почечная недостаточность", heart_failure: "Сердечная недостаточность",
   late_fertility: "Беременность в перименопаузу", birth: "Роды и восстановление", pregnancy: "Беременность после 35" };
 const LAST = ["late_fertility", "birth", "pregnancy"];  // личные темы: в конце списка тем и в конце ленты
 

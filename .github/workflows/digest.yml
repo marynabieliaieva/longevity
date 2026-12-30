@@ -36,6 +36,7 @@ jobs:
           DIGEST_MODEL: ${{ vars.DIGEST_MODEL }}
         run: python scripts/digest.py
       - name: Сохранить выпуск
+        if: always()   # и после сбоя: прочитанное не читаем второй раз
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
