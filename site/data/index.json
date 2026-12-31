@@ -1,6 +1,10 @@
 {
- "updated": "2026-12-30T14:17:16+00:00",
+ "updated": "2026-12-31T13:36:27+00:00",
  "days": [
+  {
+   "day": "2026-12-31",
+   "count": 10
+  },
   {
    "day": "2026-12-30",
    "count": 97
@@ -21,11 +25,11 @@
   },
   "perimenopause": {
    "ok": true,
-   "found": 5
+   "found": 3
   },
   "longevity": {
    "ok": true,
-   "found": 3
+   "found": 2
   },
   "training": {
    "ok": true,
@@ -53,27 +57,27 @@
   },
   "diabetes2": {
    "ok": true,
-   "found": 60
+   "found": 11
   },
   "neuropathy": {
    "ok": true,
-   "found": 60
+   "found": 4
   },
   "osteoporosis": {
    "ok": true,
-   "found": 60
+   "found": 7
   },
   "afib": {
    "ok": true,
-   "found": 60
+   "found": 12
   },
   "kidney": {
    "ok": true,
-   "found": 60
+   "found": 10
   },
   "heart_failure": {
    "ok": true,
-   "found": 60
+   "found": 7
   },
   "late_fertility": {
    "ok": true,
