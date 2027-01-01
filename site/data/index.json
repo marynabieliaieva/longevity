@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:36:27+00:00",
+ "updated": "2027-01-01T13:59:02+00:00",
  "days": [
   {
    "day": "2026-12-31",
@@ -29,7 +29,7 @@
   },
   "longevity": {
    "ok": true,
-   "found": 2
+   "found": 3
   },
   "training": {
    "ok": true,
@@ -37,7 +37,7 @@
   },
   "nutrition": {
    "ok": true,
-   "found": 1
+   "found": 0
   },
   "prevention": {
    "ok": true,
@@ -45,11 +45,11 @@
   },
   "supplements": {
    "ok": true,
-   "found": 3
+   "found": 2
   },
   "cosmetics": {
    "ok": true,
-   "found": 1
+   "found": 2
   },
   "devices": {
    "ok": true,
@@ -57,23 +57,23 @@
   },
   "diabetes2": {
    "ok": true,
-   "found": 11
+   "found": 10
   },
   "neuropathy": {
    "ok": true,
-   "found": 4
+   "found": 3
   },
   "osteoporosis": {
    "ok": true,
-   "found": 7
+   "found": 6
   },
   "afib": {
    "ok": true,
-   "found": 12
+   "found": 11
   },
   "kidney": {
    "ok": true,
-   "found": 10
+   "found": 7
   },
   "heart_failure": {
    "ok": true,
