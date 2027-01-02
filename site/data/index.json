@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:59:02+00:00",
+ "updated": "2027-01-02T12:40:17+00:00",
  "days": [
   {
    "day": "2026-12-31",
@@ -65,11 +65,11 @@
   },
   "osteoporosis": {
    "ok": true,
-   "found": 6
+   "found": 4
   },
   "afib": {
    "ok": true,
-   "found": 11
+   "found": 10
   },
   "kidney": {
    "ok": true,
@@ -81,11 +81,11 @@
   },
   "late_fertility": {
    "ok": true,
-   "found": 1
+   "found": 2
   },
   "birth": {
    "ok": true,
-   "found": 1
+   "found": 2
   },
   "pregnancy": {
    "ok": true,
